@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent, type FormEvent } from "react";
+import { useState, type ChangeEvent, type FocusEvent, type FormEvent } from "react";
 import { useNavigate } from "react-router";
 import { api } from "../api";
 import { ErrorMessage } from "../components/ErrorMessage";
@@ -18,15 +18,22 @@ export function NewProjectPage() {
   const navigate = useNavigate();
   const [values, setValues] = useState<FormValues>({ name: "", description: "" });
   const [submitted, setSubmitted] = useState(false); // déjà envoyé ?
+  const [touched, setTouched] = useState<Partial<Record<keyof FormValues, boolean>>>({}); // champ déjà quitté ?
   const [saving, setSaving] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
   const errors = validate(values); // valeur dérivée
-  const showErrors = submitted;
+  // Erreur affichée dès qu'on quitte le champ, ou après un premier envoi
+  const showError = (field: keyof FormValues) => (submitted || !!touched[field]) && !!errors[field];
 
   // Un seul gestionnaire pour tous les champs (attribut name)
   function handleChange(e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
     const { name, value } = e.target;
     setValues((prev) => ({ ...prev, [name]: value }));
+  }
+
+  function handleBlur(e: FocusEvent<HTMLInputElement | HTMLTextAreaElement>) {
+    const { name } = e.target;
+    setTouched((prev) => ({ ...prev, [name]: true }));
   }
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -58,10 +65,11 @@ export function NewProjectPage() {
             name="name"
             value={values.name}
             onChange={handleChange}
-            aria-invalid={showErrors && !!errors.name}
+            onBlur={handleBlur}
+            aria-invalid={showError("name")}
             aria-describedby="name-error"
           />
-          {showErrors && errors.name && (
+          {showError("name") && (
             <p id="name-error" className="error">
               {errors.name}
             </p>
@@ -75,13 +83,14 @@ export function NewProjectPage() {
             rows={4}
             value={values.description}
             onChange={handleChange}
-            aria-invalid={showErrors && !!errors.description}
+            onBlur={handleBlur}
+            aria-invalid={showError("description")}
             aria-describedby="description-count description-error"
           />
           <p id="description-count" className="small muted">
             {values.description.length} / 200
           </p>
-          {showErrors && errors.description && (
+          {showError("description") && (
             <p id="description-error" className="error">
               {errors.description}
             </p>
