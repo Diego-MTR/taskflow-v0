@@ -93,4 +93,10 @@ button.danger { color: var(--danger); border-color: var(--danger); }
 .project-card .progress { margin-bottom: 0; }
 .progress__bar { flex: 1; height: 8px; border-radius: 999px; background: var(--border); overflow: hidden; }
 .progress__bar span { display: block; height: 100%; border-radius: 999px; background: var(--accent); transition: width 0.3s; }
+/* TP3 bonus : renommer / supprimer un projet */
+.page-header + .muted { margin-top: -0.5rem; }
+.page-actions { display: flex; gap: 0.5rem; }
+.rename { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin: 0.5rem 0 1rem; }
+.rename input { flex: 1; min-width: 220px; font: inherit; font-size: 1.5rem; font-weight: 700; padding: 0.4rem 0.75rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); }
+.rename input[aria-invalid="true"] { border-color: var(--danger); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

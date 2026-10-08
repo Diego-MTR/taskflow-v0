@@ -6,6 +6,7 @@ import { ErrorMessage } from "../components/ErrorMessage";
 import { FilterBar } from "../components/FilterBar";
 import { Loading } from "../components/Loading";
 import { Progress } from "../components/Progress";
+import { RenameProjectForm } from "../components/RenameProjectForm";
 import { TaskForm } from "../components/TaskForm";
 import { TaskList } from "../components/TaskList";
 import { nextStatus, type Filter, type Priority, type Project, type Task } from "../types";
@@ -20,6 +21,7 @@ export function ProjectPage({ id }: Props) {
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [renaming, setRenaming] = useState(false);
 
   useEffect(() => {
     let ignore = false;
@@ -73,6 +75,17 @@ export function ProjectPage({ id }: Props) {
     }
   }
 
+  // Bonus : renommer le projet (PATCH), puis l'état avec la réponse
+  async function rename(name: string) {
+    try {
+      const updated = await api.updateProject(id, { name });
+      setProject(updated);
+      setRenaming(false);
+    } catch {
+      setError("Le projet n'a pas pu être renommé.");
+    }
+  }
+
   if (loading) return <Loading />;
   if (notFound) return <NotFoundPage />;
   if (!project) return <ErrorMessage message={error ?? "Projet indisponible."} />;
@@ -84,7 +97,22 @@ export function ProjectPage({ id }: Props) {
       <Link to="/" className="small">
         ← Tous les projets
       </Link>
-      <h1>{project.name}</h1>
+      {renaming ? (
+        <RenameProjectForm
+          initialName={project.name}
+          onSave={rename}
+          onCancel={() => setRenaming(false)}
+        />
+      ) : (
+        <div className="page-header">
+          <h1>{project.name}</h1>
+          <div className="page-actions">
+            <button type="button" onClick={() => setRenaming(true)}>
+              Renommer
+            </button>
+          </div>
+        </div>
+      )}
       <p className="muted">{project.description}</p>
       <Progress tasks={tasks} />
       {error && <ErrorMessage message={error} />}
