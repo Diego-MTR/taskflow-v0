@@ -1,79 +1,29 @@
-import { useEffect, useState } from "react";
-import { Card } from "./components/Card";
-import { FilterBar } from "./components/FilterBar";
-import { FocusTimer } from "./components/FocusTimer";
-import { TaskForm } from "./components/TaskForm";
-import { TaskList } from "./components/TaskList";
-import { ThemeToggle } from "./components/ThemeToggle";
-import { ThemeProvider } from "./context/ThemeContext";
-import { useLocalStorage } from "./hooks/useLocalStorage";
-import { nextStatus, type Filter, type Priority, type Task } from "./types";
+import { Route, Routes, useParams } from "react-router";
+import { Layout } from "./components/Layout";
+import { AboutPage } from "./pages/AboutPage";
+import { NewProjectPage } from "./pages/NewProjectPage";
+import { NotFoundPage } from "./pages/NotFoundPage";
+import { ProjectPage } from "./pages/ProjectPage";
+import { ProjectsPage } from "./pages/ProjectsPage";
 
-function Board() {
-  // Tâches sauvegardées dans le navigateur (hook personnalisé)
-  const [tasks, setTasks] = useLocalStorage<Task[]>("taskflow-tasks", []);
-  const [filter, setFilter] = useState<Filter>("all");
-  const [search, setSearch] = useState("");
-
-  // États dérivés : calculés pendant le rendu, jamais dupliqués dans un useState
-  const query = search.trim().toLowerCase();
-  const visible = tasks.filter(
-    (t) => (filter === "all" || t.status === filter) && t.title.toLowerCase().includes(query),
-  );
-  const remaining = tasks.filter((t) => t.status !== "done").length;
-
-  // Synchroniser le titre de l'onglet avec les tâches restantes
-  useEffect(() => {
-    document.title = remaining > 0 ? `(${remaining}) TaskFlow` : "TaskFlow";
-  }, [remaining]);
-
-  const add = (title: string, priority: Priority) =>
-    setTasks((prev) => [...prev, { id: crypto.randomUUID(), title, status: "todo", priority }]);
-  const cycle = (id: string) =>
-    setTasks((prev) => prev.map((t) => (t.id === id ? { ...t, status: nextStatus(t.status) } : t)));
-  const remove = (id: string) => setTasks((prev) => prev.filter((t) => t.id !== id));
-  // Bonus : tout effacer, après confirmation
-  const clearAll = () => {
-    if (window.confirm(`Supprimer les ${tasks.length} tâche(s) ?`)) setTasks([]);
-  };
-
+// Table de correspondance URL → page
+export default function App() {
   return (
-    <main className="app">
-      <header className="topbar">
-        <h1>TaskFlow <small>{remaining} restante(s)</small></h1>
-        <ThemeToggle />
-      </header>
-      <Card title="Concentration">
-        <FocusTimer />
-      </Card>
-      <Card title="Mes tâches" actions={<FilterBar value={filter} onChange={setFilter} />}>
-        <TaskForm onAdd={add} />
-        <div className="toolbar">
-          <label htmlFor="search" className="sr-only">
-            Rechercher une tâche
-          </label>
-          <input
-            id="search"
-            type="search"
-            className="search"
-            value={search}
-            placeholder="Rechercher par titre…"
-            onChange={(e) => setSearch(e.target.value)}
-          />
-          <button type="button" className="danger" onClick={clearAll} disabled={tasks.length === 0}>
-            Tout effacer
-          </button>
-        </div>
-        <TaskList tasks={visible} onCycle={cycle} onRemove={remove} />
-      </Card>
-    </main>
+    <Routes>
+      {/* Route « parent » : le Layout entoure toutes les pages */}
+      <Route element={<Layout />}>
+        <Route index element={<ProjectsPage />} />
+        <Route path="projects/new" element={<NewProjectPage />} />
+        <Route path="projects/:id" element={<ProjectRoute />} />
+        <Route path="about" element={<AboutPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   );
 }
 
-export default function App() {
-  return (
-    <ThemeProvider>
-      <Board />
-    </ThemeProvider>
-  );
+// Lit :id dans l'URL ; key = page neuve à chaque projet
+function ProjectRoute() {
+  const { id = "" } = useParams();
+  return <ProjectPage key={id} id={id} />;
 }
