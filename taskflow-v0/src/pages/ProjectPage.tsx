@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { api, ApiError } from "../api";
 import { Card } from "../components/Card";
 import { ErrorMessage } from "../components/ErrorMessage";
@@ -22,6 +22,7 @@ export function ProjectPage({ id }: Props) {
   const [notFound, setNotFound] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [renaming, setRenaming] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     let ignore = false;
@@ -86,6 +87,18 @@ export function ProjectPage({ id }: Props) {
     }
   }
 
+  // Bonus : supprimer le projet et ses tâches, après confirmation
+  async function removeProject() {
+    if (!project) return;
+    if (!window.confirm(`Supprimer le projet « ${project.name} » et ses ${tasks.length} tâche(s) ?`)) return;
+    try {
+      await api.deleteProject(id);
+      navigate("/"); // retour à la liste des projets
+    } catch {
+      setError("Le projet n'a pas pu être supprimé.");
+    }
+  }
+
   if (loading) return <Loading />;
   if (notFound) return <NotFoundPage />;
   if (!project) return <ErrorMessage message={error ?? "Projet indisponible."} />;
@@ -109,6 +122,9 @@ export function ProjectPage({ id }: Props) {
           <div className="page-actions">
             <button type="button" onClick={() => setRenaming(true)}>
               Renommer
+            </button>
+            <button type="button" className="danger" onClick={removeProject}>
+              Supprimer le projet
             </button>
           </div>
         </div>

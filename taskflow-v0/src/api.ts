@@ -38,6 +38,9 @@ export const api = {
       method: "PATCH",
       body: JSON.stringify(changes),
     }),
+  // _dependent=tasks : json-server supprime aussi les tâches du projet
+  deleteProject: (id: string) =>
+    request<Project>(`/projects/${id}?_dependent=tasks`, { method: "DELETE" }),
   getTasks: (projectId: string) => request<Task[]>(`/tasks?projectId=${projectId}`),
   createTask: (data: NewTask) =>
     request<Task>("/tasks", {
