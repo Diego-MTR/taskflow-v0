@@ -5,6 +5,7 @@ import { Card } from "../components/Card";
 import { ErrorMessage } from "../components/ErrorMessage";
 import { FilterBar } from "../components/FilterBar";
 import { Loading } from "../components/Loading";
+import { Progress } from "../components/Progress";
 import { TaskForm } from "../components/TaskForm";
 import { TaskList } from "../components/TaskList";
 import { nextStatus, type Filter, type Priority, type Project, type Task } from "../types";
@@ -85,6 +86,7 @@ export function ProjectPage({ id }: Props) {
       </Link>
       <h1>{project.name}</h1>
       <p className="muted">{project.description}</p>
+      <Progress tasks={tasks} />
       {error && <ErrorMessage message={error} />}
       <Card title="Tâches" actions={<FilterBar value={filter} onChange={setFilter} />}>
         <TaskForm onAdd={add} />

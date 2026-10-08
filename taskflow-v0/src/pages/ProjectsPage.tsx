@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { api } from "../api";
 import { ErrorMessage } from "../components/ErrorMessage";
 import { Loading } from "../components/Loading";
+import { Progress } from "../components/Progress";
 import type { ProjectWithTasks } from "../types";
 
 export function ProjectsPage() {
@@ -54,6 +55,7 @@ export function ProjectsPage() {
                   <p className="small">
                     {done} / {p.tasks.length} tâche(s) terminée(s)
                   </p>
+                  <Progress tasks={p.tasks} />
                 </Link>
               </li>
             );
