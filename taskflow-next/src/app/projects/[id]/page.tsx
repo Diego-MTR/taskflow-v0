@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Progress } from "@/components/Progress";
+import { TaskBoard } from "@/components/TaskBoard";
 import { getProject } from "@/lib/data";
 
 type Props = { params: Promise<{ id: string }> };
@@ -19,7 +20,7 @@ export default async function ProjectPage({ params }: Props) {
       <h1>{project.name}</h1>
       <p className="muted">{project.description}</p>
       <Progress tasks={project.tasks} />
-      <p>{project.tasks.length} tâche(s)</p>
+      <TaskBoard tasks={project.tasks} />
     </section>
   );
 }
