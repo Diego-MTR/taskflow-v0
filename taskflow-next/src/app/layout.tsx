@@ -14,7 +14,9 @@ type Props = { children: ReactNode };
 // Mise en page commune : elle entoure TOUTES les pages
 export default function RootLayout({ children }: Props) {
   return (
-    <html lang="fr">
+    // suppressHydrationWarning : certaines extensions (LanguageTool…) ajoutent
+    // des attributs à <html> avant React ; ne masque que ce niveau
+    <html lang="fr" suppressHydrationWarning>
       <body>
         <div className="app">
           <header className="topbar">
