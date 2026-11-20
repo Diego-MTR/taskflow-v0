@@ -1,36 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TaskFlow — version Next.js
 
-## Getting Started
+Le TaskFlow du TP3 refait avec Next.js (App Router) : mêmes styles, mêmes données, sans React Router, sans json-server et sans `useEffect`.
 
-First, run the development server:
+## Installation et lancement
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cd taskflow-next
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # vérifier qu'il n'y a pas d'erreur avant de déployer
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Fonctionnalités
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Adresse | Fichier | Rôle |
+|---------|---------|------|
+| `/` | `src/app/page.tsx` | Liste des projets, lue sur le serveur (`await getProjects()`), avec les tâches terminées et une barre de progression |
+| `/projects/[id]` | `src/app/projects/[id]/page.tsx` | Page d'un projet (`await params`, `notFound()` si le projet n'existe pas) |
+| `/about` | `src/app/about/page.tsx` | Page À propos, avec son propre titre d'onglet (`metadata`) |
+| — | `src/app/loading.tsx` | Squelette affiché pendant le chargement |
+| — | `src/app/not-found.tsx` | Page 404 (adresse inconnue ou projet inexistant) |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/lib/data.ts` lit `db.json` côté serveur uniquement (un `wait(600)` simule une base de données).
+- `src/components/TaskBoard.tsx` est le seul composant client (`"use client"`) : les filtres Toutes / À faire / En cours / Terminées.
 
-## Learn More
+## Démo en ligne
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Site : _à compléter après `vercel deploy --prod`_
