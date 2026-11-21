@@ -21,8 +21,10 @@ npm run build   # vérifier qu'il n'y a pas d'erreur avant de déployer
 | — | `src/app/loading.tsx` | Squelette affiché pendant le chargement |
 | — | `src/app/not-found.tsx` | Page 404 (adresse inconnue ou projet inexistant) |
 
-- `src/lib/data.ts` lit `db.json` côté serveur uniquement (un `wait(600)` simule une base de données).
-- `src/components/TaskBoard.tsx` est le seul composant client (`"use client"`) : les filtres Toutes / À faire / En cours / Terminées.
+- `src/lib/data.ts` lit `db.json` côté serveur uniquement (un `wait(600)` simule une base de données). Les pages l'appellent dans un `<Suspense>` : le squelette s'affiche tout de suite, les données arrivent ensuite.
+- `src/components/TaskBoard.tsx` (composant client, `"use client"`) : filtres Toutes / À faire / En cours / Terminées, et, comme au TP3, ajout d'une tâche, changement de statut au clic (À faire → En cours → Terminé) et suppression.
+- `src/lib/actions.ts` : les Server Actions (`addTask`, `cycleTask`, `deleteTask`) qui modifient les données sur le serveur, puis `refresh()` pour renvoyer la page à jour. `useOptimistic` affiche le changement immédiatement, sans attendre la réponse.
+- Persistance : en local (`npm run dev`), les modifications sont écrites dans `db.json`. En ligne (Vercel), le disque est en lecture seule : les modifications restent en mémoire et repartent de `db.json` au redémarrage du serveur (comme l'API gratuite sur Render au TP3).
 
 ## Démo en ligne
 

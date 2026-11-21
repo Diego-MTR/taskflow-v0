@@ -18,3 +18,7 @@ export const STATUS_LABEL: Record<Status, string> = {
   doing: "En cours",
   done: "Terminé",
 };
+
+// todo → doing → done → todo (comme au TP3)
+export const nextStatus = (s: Status): Status =>
+  s === "todo" ? "doing" : s === "doing" ? "done" : "todo";
