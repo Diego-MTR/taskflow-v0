@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ProjectHeader } from "@/components/ProjectHeader";
 import { TaskBoard } from "@/components/TaskBoard";
 import { getProject } from "@/lib/data";
 import Loading from "../../loading";
@@ -30,7 +31,7 @@ async function ProjectDetails({ params }: Props) {
 
   return (
     <>
-      <h1>{project.name}</h1>
+      <ProjectHeader id={project.id} name={project.name} taskCount={project.tasks.length} />
       <p className="muted">{project.description}</p>
       <TaskBoard projectId={project.id} tasks={project.tasks} />
     </>

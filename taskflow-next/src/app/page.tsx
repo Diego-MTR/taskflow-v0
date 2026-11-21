@@ -9,7 +9,12 @@ import Loading from "./loading";
 export default function ProjectsPage() {
   return (
     <section>
-      <h1>Projets</h1>
+      <div className="page-header">
+        <h1>Projets</h1>
+        <Link href="/projects/new" className="button button--primary">
+          + Nouveau projet
+        </Link>
+      </div>
       <Suspense fallback={<Loading />}>
         <ProjectList />
       </Suspense>

@@ -39,7 +39,50 @@ export function findTask(id: string): Task | undefined {
   return store.tasks.find((t) => t.id === id);
 }
 
-// Écritures : appelées uniquement par les Server Actions (lib/actions.ts)
+// ---- Écritures : appelées uniquement par les Server Actions (lib/actions.ts)
+
+// Identifiant lisible tiré du nom : « Refonte site ESIEE-IT » → refonte-site-esiee-it
+function makeProjectId(name: string): string {
+  const base =
+    name
+      .normalize("NFD")
+      .replace(/[̀-ͯ]/g, "") // retire les accents
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 40) || "projet";
+  const taken = (id: string) => id === "new" || store.projects.some((p) => p.id === id);
+  let id = base;
+  for (let n = 2; taken(id); n++) id = `${base}-${n}`;
+  return id;
+}
+
+export async function insertProject(data: Omit<Project, "id">): Promise<Project> {
+  const created = { id: makeProjectId(data.name), ...data };
+  store.projects = [...store.projects, created];
+  await save();
+  return created;
+}
+
+export async function patchProject(
+  id: string,
+  changes: Partial<Omit<Project, "id">>,
+): Promise<Project | null> {
+  const project = store.projects.find((p) => p.id === id);
+  if (!project) return null;
+  const updated = { ...project, ...changes };
+  store.projects = store.projects.map((p) => (p.id === id ? updated : p));
+  await save();
+  return updated;
+}
+
+// Supprime le projet ET ses tâches (comme _dependent=tasks au TP3)
+export async function removeProject(id: string): Promise<void> {
+  store.projects = store.projects.filter((p) => p.id !== id);
+  store.tasks = store.tasks.filter((t) => t.projectId !== id);
+  await save();
+}
+
 export async function insertTask(task: Omit<Task, "id">): Promise<Task> {
   const created = { ...task, id: crypto.randomUUID().slice(0, 8) };
   store.tasks = [...store.tasks, created];
