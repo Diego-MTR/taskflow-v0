@@ -42,6 +42,11 @@ export function TaskForm({ onAdd }: Props) {
         <option value={3}>Basse</option>
       </select>
       <button disabled={!title.trim() || !!error}>Ajouter</button>
+      {error && (
+        <p id="new-task-error" className="error">
+          {error}
+        </p>
+      )}
    </form>
   );
 }
