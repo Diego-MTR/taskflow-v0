@@ -31,4 +31,17 @@ npm run build   # vérifier qu'il n'y a pas d'erreur avant de déployer
 
 ## Démo en ligne
 
-Site : _à compléter après `vercel deploy --prod`_
+| TP | Branche | Site |
+|-----|---------|------|
+| TP1 | `tp1` | https://taskflow-tp1-diego.vercel.app |
+| TP2 | `tp2` | https://taskflow-tp2-diego.vercel.app |
+| TP3 | `tp3` | https://taskflow-tp3-diego.vercel.app |
+| TP4 | `tp4` | https://taskflow-tp4-diego.vercel.app |
+
+API du TP3 (json-server sur Render) : https://taskflow-api-diego.onrender.com/projects
+
+L'API gratuite de Render s'endort après 15 minutes sans visite : au premier chargement du TP3, compter environ une minute.
+
+## Répartition du travail
+
+Projet réalisé seul : Diego Montorier.
