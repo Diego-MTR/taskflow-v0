@@ -1,16 +1,39 @@
-cd t# React + Vite
+# TaskFlow v0 — TP1
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Une liste de tâches typée en React + TypeScript (Vite), sans serveur.
 
-Currently, two official plugins are available:
+## Installation et lancement
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+cd taskflow-v0
+npm install
+npm run dev     # http://localhost:5173
+npm run build   # vérifier qu'il n'y a pas d'erreur avant de déployer
+```
 
-## React Compiler
+## Fonctionnalités
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Ajouter une tâche : champ contrôlé, bouton Ajouter désactivé si le champ est vide, message d'erreur au-delà de 80 caractères (`src/components/TaskForm.tsx`).
+- Faire avancer le statut d'un clic : À faire → En cours → Terminé (`nextStatus` dans `src/types.tsx`).
+- Supprimer une tâche avec le bouton ×.
+- Filtrer : Toutes / À faire / En cours / Terminées (`src/components/FilterBar.tsx`, `aria-pressed` sur le bouton actif).
+- Compteur « n restante(s) » calculé à partir de l'état.
+- Carte « Mes tâches » réutilisable (`src/components/Card.tsx` : `title`, `actions`, `children`).
+- État dans `src/App.tsx` (`tasks`, `filter`), modifié sans mutation (`setTasks(prev => …)`).
 
-## Expanding the Oxlint configuration
+## Démo en ligne
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+| TP | Branche | Site |
+|-----|---------|------|
+| TP1 | `tp1` | https://taskflow-tp1-diego.vercel.app |
+| TP2 | `tp2` | https://taskflow-tp2-diego.vercel.app |
+| TP3 | `tp3` | https://taskflow-tp3-diego.vercel.app |
+| TP4 | `tp4` | https://taskflow-tp4-diego.vercel.app |
+
+API du TP3 (json-server sur Render) : https://taskflow-api-diego.onrender.com/projects
+
+L'API gratuite de Render s'endort après 15 minutes sans visite : au premier chargement du TP3, compter environ une minute.
+
+## Répartition du travail
+
+Projet réalisé seul : Diego Montorier.

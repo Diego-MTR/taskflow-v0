@@ -10,11 +10,8 @@ const INITIAL_TASKS: Task[] = [
   { id: "t2", title: "Lire la doc de useState", status: "doing", priority: 2 },
   { id: "t3", title: "Terminer le TP1", status: "todo", priority: 1 },
 ];
-type Status = "todo" | "doing" | "done";
-type Task = { id: string; title: string; status: Status; priority: 1 | 2 | 3 };
-type Filter = "all" | Status;
 export default function App() {
-  const [tasks, setTasks] = useState<Task[]>([]);
+  const [tasks, setTasks] = useState<Task[]>(INITIAL_TASKS);
   const [filter, setFilter] = useState<Filter>("all");
   // États dérivés : calculés pendant le rendu, jamais dupliqués dans un useState
   const visible = filter === "all" ? tasks : tasks.filter((t) => t.status === filter);
@@ -22,15 +19,15 @@ export default function App() {
   const add = (title: string) =>
     setTasks((prev) => [...prev, { id: crypto.randomUUID(), title, status: "todo", priority: 2 }]);
   const cycle = (id: string) =>
-    setTasks((prev) => prev.map((t) => (t.id === id ? { ...t, status: next(t.status) } : t)));
+    setTasks((prev) => prev.map((t) => (t.id === id ? { ...t, status: nextStatus(t.status) } : t)));
   const remove = (id: string) => setTasks((prev) => prev.filter((t) => t.id !== id));
   return (
     <main className="app">
       <h1>TaskFlow <small>{remaining} restante(s)</small></h1>
-      <TaskForm onAdd={add} />
-      <FilterBar value={filter} onChange={setFilter} />
-      <TaskList tasks={visible} onCycle={cycle} onRemove={remove} />
+      <Card title="Mes tâches" actions={<FilterBar value={filter} onChange={setFilter} />}>
+        <TaskForm onAdd={add} />
+        <TaskList tasks={visible} onCycle={cycle} onRemove={remove} />
+      </Card>
     </main>
   );
 }
-const next = (s: Status): Status => (s === "todo" ? "doing" : s === "doing" ? "done" : "todo");

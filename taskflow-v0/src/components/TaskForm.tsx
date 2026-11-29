@@ -24,6 +24,11 @@ export function TaskForm({ onAdd }: Props) {
         aria-describedby="new-task-error"
       />
       <button disabled={!title.trim() || !!error}>Ajouter</button>
+      {error && (
+        <p id="new-task-error" className="error">
+          {error}
+        </p>
+      )}
    </form>
   );
 }
