@@ -1,7 +1,7 @@
 import type { NewProject, NewTask, Project, ProjectWithTasks, Task } from "./types";
 
-// Adresse de json-server, écrite une seule fois
-const API_URL = "http://localhost:3001";
+// Adresse de l'API : VITE_API_URL en ligne, sinon json-server local
+const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3001";
 
 // Erreur qui conserve le code HTTP (404, 500…)
 export class ApiError extends Error {
